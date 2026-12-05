@@ -54,10 +54,10 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-bold text-bimbo-navy leading-tight">Dashboard de Operaciones y Costos</h1>
+              <h1 class="text-base sm:text-lg font-bold text-bimbo-navy leading-tight">Dashboard Ejecutivo Financiero y de Costos</h1>
               <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-bimbo-red border border-red-200">Pan Blanco 680 g</span>
             </div>
-            <p class="text-xs text-slate-500">Grupo Bimbo · Proyecto de Capacidad, Presupuesto, Costeo Estándar y Consultoría</p>
+            <p class="text-xs text-slate-500">Grupo Bimbo · Capacidad, costos, estados financieros y consultoría</p>
           </div>
         </div>
       </div>
@@ -75,6 +75,18 @@
         <button type="button" data-tab="costeo" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
           <span>Costeo Estándar</span>
+        </button>
+        <button type="button" data-tab="financieros" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+          <span>Estados Financieros</span>
+        </button>
+        <button type="button" data-tab="equilibrio" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+          <span>Punto de Equilibrio</span>
+        </button>
+        <button type="button" data-tab="consultoria" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="briefcase-business" class="w-3.5 h-3.5"></i>
+          <span>Consultoría</span>
         </button>
         <button type="button" data-tab="empresa" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
           <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
@@ -397,26 +409,47 @@
 
     <!-- ==================== TAB 3: COSTEO ESTÁNDAR E INVENTARIOS ==================== -->
     <section id="tab-costeo" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-bimbo-navy">Método de costeo estándar</h2>
+          <p class="text-xs text-slate-500">Selecciona el método para actualizar los indicadores y tablas de costo.</p>
+        </div>
+        <label for="cost-method" class="sr-only">Método de costeo</label>
+        <select id="cost-method" class="w-full sm:w-56 px-3 py-2 text-sm font-semibold text-bimbo-navy bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bimbo-blue">
+          <option value="absorbente">Método Absorbente</option>
+          <option value="directo">Método Directo</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <div class="card p-4">
           <p class="text-xs text-slate-500 font-medium">Costo Estándar Unitario</p>
-          <p class="text-2xl font-extrabold text-bimbo-navy mt-1">$6.20</p>
-          <p class="text-xs text-slate-500 mt-1">CVu $5.00 + CIFu $1.20 (100k u.)</p>
+          <p id="cost-unit-kpi" class="text-2xl font-extrabold text-bimbo-navy mt-1">$6.20</p>
+          <p id="cost-unit-note" class="text-xs text-slate-500 mt-1">CVu $5.00 + CIFu $1.20 (100k u.)</p>
         </div>
         <div class="card p-4">
-          <p class="text-xs text-slate-500 font-medium">Producción Terminada (100k u.)</p>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">$620,000</p>
+          <p class="text-xs text-slate-500 font-medium">Producción Terminada</p>
+          <p id="cost-finished-kpi" class="text-2xl font-extrabold text-slate-900 mt-1">$620,000</p>
           <p class="text-xs text-slate-500 mt-1">Valuación a costo estándar</p>
         </div>
         <div class="card p-4">
-          <p class="text-xs text-slate-500 font-medium">Producción en Proceso (2,000 u.)</p>
-          <p class="text-2xl font-extrabold text-bimbo-blue mt-1">$9,200</p>
-          <p class="text-xs text-slate-500 mt-1">MPD 100% · MOD/CIV/CIF 50%</p>
+          <p class="text-xs text-slate-500 font-medium">Producción en Proceso</p>
+          <p id="cost-wip-kpi" class="text-2xl font-extrabold text-bimbo-blue mt-1">$9,200</p>
+          <p id="cost-wip-note" class="text-xs text-slate-500 mt-1">MPD 100% · MOD/CIV/CIF 50%</p>
         </div>
         <div class="card p-4">
-          <p class="text-xs text-slate-500 font-medium">Inv. Final Terminado (15,000 u.)</p>
-          <p class="text-2xl font-extrabold text-emerald-600 mt-1">$93,000</p>
+          <p class="text-xs text-slate-500 font-medium">Inventario Final</p>
+          <p id="cost-inventory-kpi" class="text-2xl font-extrabold text-emerald-600 mt-1">$93,000</p>
           <p class="text-xs text-slate-500 mt-1">100,000 prod. − 85,000 vendidas</p>
+        </div>
+        <div class="card p-4">
+          <p id="cost-sales-label" class="text-xs text-slate-500 font-medium">Costo de Ventas Estándar</p>
+          <p id="cost-sales-kpi" class="text-2xl font-extrabold text-bimbo-navy mt-1">$517,800</p>
+          <p id="cost-sales-note" class="text-xs text-slate-500 mt-1">Desviaciones absorbentes: $30,000</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs text-slate-500 font-medium">Utilidad Antes de Impuestos</p>
+          <p id="cost-profit-kpi" class="text-2xl font-extrabold text-bimbo-red mt-1">$72,700</p>
+          <p class="text-xs text-slate-500 mt-1">Ventas netas menos costos y gastos</p>
         </div>
       </div>
 
@@ -424,7 +457,7 @@
         <div class="card p-5 lg:col-span-7 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-bimbo-navy">Informe de Actuación: Costo Estándar vs Costo Real</h2>
+              <h2 id="variance-title" class="text-base font-bold text-bimbo-navy">Informe de Actuación: Costo Estándar vs Costo Real</h2>
               <p class="text-xs text-slate-500">Edita los costos reales para simular mejoras de consultoría y reducir desviaciones.</p>
             </div>
             <button type="button" id="reset-variances" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 self-start flex items-center gap-1.5">
@@ -446,8 +479,8 @@
               <tbody id="variance-tbody" class="divide-y divide-slate-100"></tbody>
               <tfoot>
                 <tr class="border-t-2 border-slate-200 bg-slate-50 font-bold">
-                  <td class="py-3 text-bimbo-navy">TOTAL</td>
-                  <td class="py-3 text-right text-bimbo-navy">$620,000</td>
+                  <td id="var-total-label" class="py-3 text-bimbo-navy">TOTAL</td>
+                  <td id="var-total-std" class="py-3 text-right text-bimbo-navy">$620,000</td>
                   <td id="var-total-real" class="py-3 text-right text-slate-900">$650,000</td>
                   <td id="var-total-diff" class="py-3 text-right text-bimbo-red">$30,000 D</td>
                 </tr>
@@ -464,13 +497,13 @@
           <div class="relative h-64 my-2">
             <canvas id="varianceChart"></canvas>
           </div>
-          <p class="text-xs text-slate-500">La materia prima directa (MPD) concentra el <strong>50%</strong> de la variación desfavorable total ($15,000 de $30,000).</p>
+          <p id="variance-chart-note" class="text-xs text-slate-500">La materia prima directa (MPD) concentra el <strong>50%</strong> de la variación desfavorable total ($15,000 de $30,000).</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="card p-5 space-y-3">
-          <h2 class="text-base font-bold text-bimbo-navy">Hoja de Costo Estándar (100,000 bolsas)</h2>
+          <h2 id="standard-sheet-title" class="text-base font-bold text-bimbo-navy">Hoja de Costo Estándar (100,000 bolsas)</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-xs sm:text-sm">
               <thead>
@@ -482,17 +515,17 @@
                   <th class="py-2 text-right">Importe Total</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100">
+              <tbody id="standard-cost-tbody" class="divide-y divide-slate-100">
                 <tr><td class="py-2.5 font-semibold">MPD</td><td class="py-2.5 text-right">2.5</td><td class="py-2.5 text-right">$1.25</td><td class="py-2.5 text-right">$3.00</td><td class="py-2.5 text-right font-semibold">$300,000</td></tr>
                 <tr><td class="py-2.5 font-semibold">MOD</td><td class="py-2.5 text-right">1.0</td><td class="py-2.5 text-right">$1.00</td><td class="py-2.5 text-right">$1.00</td><td class="py-2.5 text-right font-semibold">$100,000</td></tr>
                 <tr><td class="py-2.5 font-semibold">CIV</td><td class="py-2.5 text-right">2.0</td><td class="py-2.5 text-right">$0.50</td><td class="py-2.5 text-right">$1.00</td><td class="py-2.5 text-right font-semibold">$100,000</td></tr>
-                <tr><td class="py-2.5 font-semibold">CIF</td><td class="py-2.5 text-right">1.0</td><td class="py-2.5 text-right">$1.20</td><td class="py-2.5 text-right">$1.20</td><td class="py-2.5 text-right font-semibold">$120,000</td></tr>
+                <tr id="standard-cif-row"><td class="py-2.5 font-semibold">CIF</td><td class="py-2.5 text-right">1.0</td><td class="py-2.5 text-right">$1.20</td><td class="py-2.5 text-right">$1.20</td><td class="py-2.5 text-right font-semibold">$120,000</td></tr>
               </tbody>
               <tfoot>
                 <tr class="border-t-2 border-slate-200 bg-slate-50 font-bold text-bimbo-navy">
                   <td class="py-2.5" colspan="3">TOTAL ESTÁNDAR</td>
-                  <td class="py-2.5 text-right">$6.20</td>
-                  <td class="py-2.5 text-right">$620,000</td>
+                  <td id="standard-unit-total" class="py-2.5 text-right">$6.20</td>
+                  <td id="standard-amount-total" class="py-2.5 text-right">$620,000</td>
                 </tr>
               </tfoot>
             </table>
@@ -500,7 +533,7 @@
         </div>
 
         <div class="card p-5 space-y-3">
-          <h2 class="text-base font-bold text-bimbo-navy">Valuación de Producción en Proceso (2,000 u.)</h2>
+          <h2 id="wip-sheet-title" class="text-base font-bold text-bimbo-navy">Valuación de Producción en Proceso (2,000 u.)</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-xs sm:text-sm">
               <thead>
@@ -516,17 +549,138 @@
                 <tr><td class="py-2.5 font-semibold">MPD</td><td class="py-2.5 text-right">100%</td><td class="py-2.5 text-right">2,000</td><td class="py-2.5 text-right">$3.00</td><td class="py-2.5 text-right font-semibold">$6,000</td></tr>
                 <tr><td class="py-2.5 font-semibold">MOD</td><td class="py-2.5 text-right">50%</td><td class="py-2.5 text-right">1,000</td><td class="py-2.5 text-right">$1.00</td><td class="py-2.5 text-right font-semibold">$1,000</td></tr>
                 <tr><td class="py-2.5 font-semibold">CIV</td><td class="py-2.5 text-right">50%</td><td class="py-2.5 text-right">1,000</td><td class="py-2.5 text-right">$1.00</td><td class="py-2.5 text-right font-semibold">$1,000</td></tr>
-                <tr><td class="py-2.5 font-semibold">CIF</td><td class="py-2.5 text-right">50%</td><td class="py-2.5 text-right">1,000</td><td class="py-2.5 text-right">$1.20</td><td class="py-2.5 text-right font-semibold">$1,200</td></tr>
+                <tr id="wip-cif-row"><td class="py-2.5 font-semibold">CIF</td><td class="py-2.5 text-right">50%</td><td class="py-2.5 text-right">1,000</td><td class="py-2.5 text-right">$1.20</td><td class="py-2.5 text-right font-semibold">$1,200</td></tr>
               </tbody>
               <tfoot>
                 <tr class="border-t-2 border-slate-200 bg-slate-50 font-bold text-bimbo-navy">
                   <td class="py-2.5" colspan="4">TOTAL PRODUCCIÓN EN PROCESO</td>
-                  <td class="py-2.5 text-right">$9,200</td>
+                  <td id="wip-total" class="py-2.5 text-right">$9,200</td>
                 </tr>
               </tfoot>
             </table>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ESTADOS FINANCIEROS ==================== -->
+    <section id="tab-financieros" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-extrabold text-bimbo-navy">Estado de Resultados Comparativo</h2>
+        <p class="text-sm text-slate-500">Comparación del desempeño mensual bajo costeo absorbente y directo (MXN).</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card p-5 border-t-4 border-t-bimbo-navy">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Utilidad · Absorbente</p>
+            <span class="px-2 py-1 rounded-full bg-blue-50 text-bimbo-navy text-xs font-bold">Margen 9.2%</span>
+          </div>
+          <p class="mt-2 text-3xl font-extrabold text-bimbo-navy">$72,700</p>
+          <p class="mt-1 text-xs text-slate-500">Utilidad antes de impuestos</p>
+        </div>
+        <div class="card p-5 border-t-4 border-t-bimbo-red">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Utilidad · Directo</p>
+            <span class="px-2 py-1 rounded-full bg-red-50 text-bimbo-red text-xs font-bold">Margen 6.8%</span>
+          </div>
+          <p class="mt-2 text-3xl font-extrabold text-bimbo-red">$53,500</p>
+          <p class="mt-1 text-xs text-slate-500">Utilidad antes de impuestos</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="card p-5 lg:col-span-7">
+          <h3 class="text-base font-bold text-bimbo-navy mb-3">Comparativo de Estados de Resultados</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead><tr class="border-b border-slate-200 text-xs uppercase text-slate-500"><th class="py-3 text-left">Concepto</th><th class="py-3 text-right">Absorbente</th><th class="py-3 text-right">Directo</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-3 font-medium">Ventas Netas</td><td class="py-3 text-right">$790,500</td><td class="py-3 text-right">$790,500</td></tr>
+                <tr><td class="py-3 font-medium">Costo de Ventas / Costo Variable Vendido</td><td class="py-3 text-right">$517,800</td><td class="py-3 text-right">$417,000</td></tr>
+                <tr><td class="py-3 font-medium">Desviaciones / Desviaciones Variables</td><td class="py-3 text-right">$30,000</td><td class="py-3 text-right">$27,000</td></tr>
+                <tr><td class="py-3 font-medium">CIF Fijos</td><td class="py-3 text-right text-slate-400">—</td><td class="py-3 text-right">$123,000</td></tr>
+                <tr><td class="py-3 font-medium">Gastos de Operación</td><td class="py-3 text-right">$170,000</td><td class="py-3 text-right">$170,000</td></tr>
+                <tr class="border-t-2 border-slate-200 bg-blue-50/60 font-bold text-bimbo-navy"><td class="py-3">Utilidad Antes de Impuestos</td><td class="py-3 text-right">$72,700</td><td class="py-3 text-right">$53,500</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card p-5 lg:col-span-5 flex flex-col">
+          <h3 class="text-base font-bold text-bimbo-navy">Utilidad por Método</h3>
+          <p class="text-xs text-slate-500">Utilidad antes de impuestos (MXN)</p>
+          <div class="relative h-72 mt-3"><canvas id="incomeChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PUNTO DE EQUILIBRIO ==================== -->
+    <section id="tab-equilibrio" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-extrabold text-bimbo-navy">Análisis de Punto de Equilibrio</h2>
+        <p class="text-sm text-slate-500">Volumen de ventas requerido para cubrir los costos variables y fijos de producción y operación.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="card p-4"><p class="text-xs text-slate-500">Precio de Venta</p><p class="mt-1 text-xl font-extrabold text-bimbo-navy">$9.30</p><p class="text-[11px] text-slate-400">por unidad</p></div>
+        <div class="card p-4"><p class="text-xs text-slate-500">Costo Variable Unitario</p><p class="mt-1 text-xl font-extrabold text-slate-800">$5.00</p><p class="text-[11px] text-slate-400">por unidad</p></div>
+        <div class="card p-4"><p class="text-xs text-slate-500">Contribución Marginal</p><p class="mt-1 text-xl font-extrabold text-emerald-700">$4.30</p><p class="text-[11px] text-slate-400">por unidad</p></div>
+        <div class="card p-4"><p class="text-xs text-slate-500">Costos Fijos Producción</p><p class="mt-1 text-xl font-extrabold text-slate-800">$120,000</p></div>
+        <div class="card p-4"><p class="text-xs text-slate-500">Gastos Fijos Operación</p><p class="mt-1 text-xl font-extrabold text-slate-800">$170,000</p></div>
+        <div class="card p-4 border-l-4 border-l-bimbo-red"><p class="text-xs text-slate-500">Costos Fijos Totales</p><p class="mt-1 text-xl font-extrabold text-bimbo-red">$290,000</p></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="card p-5 border-l-4 border-l-bimbo-navy"><p class="text-xs font-semibold text-slate-500">PUNTO DE EQUILIBRIO · UNIDADES</p><p class="mt-1 text-2xl font-extrabold text-bimbo-navy">67,442</p><p class="text-xs text-slate-500">unidades</p></div>
+        <div class="card p-5 border-l-4 border-l-bimbo-blue"><p class="text-xs font-semibold text-slate-500">PUNTO DE EQUILIBRIO · VENTAS</p><p class="mt-1 text-2xl font-extrabold text-bimbo-blue">$627,209</p><p class="text-xs text-slate-500">pesos</p></div>
+        <div class="card p-5 border-l-4 border-l-emerald-500"><p class="text-xs font-semibold text-slate-500">PUNTO ÓPTIMO</p><p class="mt-1 text-2xl font-extrabold text-emerald-700">102,326</p><p class="text-xs text-slate-500">unidades</p></div>
+      </div>
+      <div class="card p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div><h3 class="text-base font-bold text-bimbo-navy">Ingresos y Costos Totales</h3><p class="text-xs text-slate-500">La intersección marca el equilibrio: 67,442 unidades · $627,209.</p></div>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">● Punto de equilibrio: 67,442 u.</span>
+        </div>
+        <div class="relative h-80 mt-3"><canvas id="breakEvenChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CONSULTORÍA ==================== -->
+    <section id="tab-consultoria" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-extrabold text-bimbo-navy">Plan de Consultoría</h2>
+        <p class="text-sm text-slate-500">Alcance, propuesta económica y calendario de ejecución de tres semanas.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="card p-5 lg:col-span-5">
+          <h3 class="text-base font-bold text-bimbo-navy mb-3">Servicios</h3>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-2"><span class="text-bimbo-red font-bold">01</span> Análisis del Proceso Productivo</li>
+            <li class="flex gap-2"><span class="text-bimbo-red font-bold">02</span> Control de Calidad</li>
+            <li class="flex gap-2"><span class="text-bimbo-red font-bold">03</span> Reducción de Costos</li>
+            <li class="flex gap-2"><span class="text-bimbo-red font-bold">04</span> Administración de Inventarios</li>
+            <li class="flex gap-2"><span class="text-bimbo-red font-bold">05</span> Distribución del Producto</li>
+          </ul>
+        </div>
+        <div class="card p-5 lg:col-span-7">
+          <h3 class="text-base font-bold text-bimbo-navy mb-3">Propuesta Económica</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2.5">Diagnóstico</td><td class="py-2.5 text-right">$8,000</td></tr>
+                <tr><td class="py-2.5">Calidad</td><td class="py-2.5 text-right">$6,000</td></tr>
+                <tr><td class="py-2.5">Costos e Inventarios</td><td class="py-2.5 text-right">$5,000</td></tr>
+                <tr><td class="py-2.5">Propuestas de Mejora</td><td class="py-2.5 text-right">$7,000</td></tr>
+                <tr><td class="py-2.5">Informe Final</td><td class="py-2.5 text-right">$4,000</td></tr>
+                <tr class="border-t-2 border-slate-200 font-semibold"><td class="py-2.5">Subtotal</td><td class="py-2.5 text-right">$30,000</td></tr>
+                <tr><td class="py-2.5">IVA (16%)</td><td class="py-2.5 text-right">$4,800</td></tr>
+                <tr class="bg-blue-50 font-extrabold text-bimbo-navy"><td class="py-3">Total</td><td class="py-3 text-right">$34,800</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div><h3 class="text-base font-bold text-bimbo-navy">Cronograma de Implementación</h3><p class="text-xs text-slate-500">Plan de trabajo distribuido en tres semanas.</p></div>
+          <span class="text-xs font-bold text-bimbo-navy bg-blue-50 px-3 py-1.5 rounded-lg">3 semanas</span>
+        </div>
+        <div class="relative h-80 mt-3"><canvas id="consultingGanttChart"></canvas></div>
       </div>
     </section>
 
@@ -630,12 +784,21 @@
 
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
+    let incomeChart;
+    let breakEvenChart;
+    let consultingGanttChart;
     tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
         tabBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
+        const charts = {
+          financieros: incomeChart,
+          equilibrio: breakEvenChart,
+          consultoria: consultingGanttChart
+        };
+        if (charts[target]) charts[target].resize();
       });
     });
 
@@ -752,10 +915,63 @@
     ];
     let varianceState = baseVariances.map(v => ({ ...v }));
     let varianceChart;
+    const costMethod = document.getElementById('cost-method');
+
+    function getActiveVariances() {
+      return varianceState.filter(v => costMethod.value !== 'directo' || v.id !== 'CIF');
+    }
+
+    function updateCostMethod() {
+      const direct = costMethod.value === 'directo';
+      const unitCost = direct ? '$5.00' : '$6.20';
+      const finished = direct ? 500000 : 620000;
+      const wip = direct ? 8000 : 9200;
+      const inventory = direct ? 75000 : 93000;
+      const salesCost = direct ? 417000 : 517800;
+      const profit = direct ? 53500 : 72700;
+
+      document.getElementById('cost-unit-kpi').textContent = unitCost;
+      document.getElementById('cost-unit-note').textContent = direct
+        ? 'Costo variable unitario; excluye CIF fijos.'
+        : 'CVu $5.00 + CIFu $1.20 (100k u.)';
+      document.getElementById('cost-finished-kpi').textContent = fmtMXN(finished);
+      document.getElementById('cost-wip-kpi').textContent = fmtMXN(wip);
+      document.getElementById('cost-wip-note').textContent = direct
+        ? 'MPD 100% · MOD/CIV 50% · CIF fijo excluido'
+        : 'MPD 100% · MOD/CIV/CIF 50%';
+      document.getElementById('cost-inventory-kpi').textContent = fmtMXN(inventory);
+      document.getElementById('cost-sales-label').textContent = direct
+        ? 'Costo Variable Vendido'
+        : 'Costo de Ventas Estándar';
+      document.getElementById('cost-sales-kpi').textContent = fmtMXN(salesCost);
+      document.getElementById('cost-sales-note').textContent = direct
+        ? 'Desviaciones variables: $27,000'
+        : 'Desviaciones absorbentes: $30,000';
+      document.getElementById('cost-profit-kpi').textContent = fmtMXN(profit);
+      document.getElementById('standard-sheet-title').textContent = `Hoja de Costo ${direct ? 'Variable' : 'Estándar'} (100,000 bolsas)`;
+      document.getElementById('wip-sheet-title').textContent = 'Valuación de Producción en Proceso (2,000 u.)';
+      document.getElementById('standard-cif-row').classList.toggle('hidden', direct);
+      document.getElementById('wip-cif-row').classList.toggle('hidden', direct);
+      document.getElementById('standard-unit-total').textContent = unitCost;
+      document.getElementById('standard-amount-total').textContent = fmtMXN(finished);
+      document.getElementById('wip-total').textContent = fmtMXN(wip);
+      document.getElementById('variance-title').textContent = direct
+        ? 'Informe de Actuación: Costo Variable Estándar vs Real'
+        : 'Informe de Actuación: Costo Estándar vs Costo Real';
+      document.getElementById('var-total-label').textContent = direct ? 'TOTAL VARIABLE' : 'TOTAL';
+      document.getElementById('var-total-std').textContent = fmtMXN(finished);
+      document.getElementById('variance-chart-note').innerHTML = direct
+        ? 'La materia prima directa (MPD) concentra el <strong>55.6%</strong> de la desviación variable total ($15,000 de $27,000).'
+        : 'La materia prima directa (MPD) concentra el <strong>50%</strong> de la variación desfavorable total ($15,000 de $30,000).';
+      renderVariances();
+      updateVarianceChart();
+    }
 
     function renderVariances() {
       const tbody = document.getElementById('variance-tbody');
-      tbody.innerHTML = varianceState.map((v, idx) => {
+      const activeVariances = getActiveVariances();
+      tbody.innerHTML = activeVariances.map((v) => {
+        const idx = varianceState.indexOf(v);
         const diff = v.real - v.std;
         const isFav = diff < 0;
         const label = diff === 0 ? '$0' : `${fmtMXN(Math.abs(diff))} ${isFav ? 'F' : 'D'}`;
@@ -775,8 +991,9 @@
         `;
       }).join('');
 
-      const totalReal = varianceState.reduce((acc, v) => acc + v.real, 0);
-      const totalDiff = totalReal - 620000;
+      const totalReal = activeVariances.reduce((acc, v) => acc + v.real, 0);
+      const totalStd = activeVariances.reduce((acc, v) => acc + v.std, 0);
+      const totalDiff = totalReal - totalStd;
       document.getElementById('var-total-real').textContent = fmtMXN(totalReal);
       const totalDiffEl = document.getElementById('var-total-diff');
       if (totalDiff === 0) {
@@ -802,9 +1019,14 @@
 
     function updateVarianceChart() {
       if (!varianceChart) return;
-      varianceChart.data.datasets[1].data = varianceState.map(v => v.real);
+      const activeVariances = getActiveVariances();
+      varianceChart.data.labels = activeVariances.map(v => v.id);
+      varianceChart.data.datasets[0].data = activeVariances.map(v => v.std);
+      varianceChart.data.datasets[1].data = activeVariances.map(v => v.real);
       varianceChart.update();
     }
+
+    costMethod.addEventListener('change', updateCostMethod);
 
     document.getElementById('reset-variances').addEventListener('click', () => {
       varianceState = baseVariances.map(v => ({ ...v }));
@@ -979,8 +1201,165 @@
         }
       });
 
+      incomeChart = new Chart(document.getElementById('incomeChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Absorbente', 'Directo'],
+          datasets: [{
+            label: 'Utilidad antes de impuestos',
+            data: [72700, 53500],
+            backgroundColor: ['#003B71', '#E31837'],
+            borderRadius: 8,
+            maxBarThickness: 72
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: context => fmtMXN(context.raw) } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: value => '$' + (value / 1000) + 'k' } }
+          }
+        }
+      });
+
+      const breakEvenUnits = 67442;
+      const breakEvenSales = 627209;
+      const breakEvenVolumes = [0, 40000, breakEvenUnits, 85000, 102326, 120000];
+      breakEvenChart = new Chart(document.getElementById('breakEvenChart'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              type: 'line',
+              label: 'Ingresos Totales',
+              data: breakEvenVolumes.map(x => ({ x, y: x * 9.3 })),
+              borderColor: '#003B71',
+              backgroundColor: '#003B71',
+              borderWidth: 3,
+              pointRadius: 0,
+              tension: 0
+            },
+            {
+              type: 'line',
+              label: 'Costos Totales',
+              data: breakEvenVolumes.map(x => ({ x, y: 290000 + x * 5 })),
+              borderColor: '#E31837',
+              backgroundColor: '#E31837',
+              borderWidth: 3,
+              pointRadius: 0,
+              tension: 0
+            },
+            {
+              type: 'line',
+              label: 'Costos Fijos',
+              data: [{ x: 0, y: 290000 }, { x: 120000, y: 290000 }],
+              borderColor: '#94A3B8',
+              borderDash: [6, 5],
+              borderWidth: 2,
+              pointRadius: 0
+            },
+            {
+              label: 'Punto de equilibrio',
+              data: [{ x: breakEvenUnits, y: breakEvenSales }],
+              backgroundColor: '#F59E0B',
+              borderColor: '#FFFFFF',
+              borderWidth: 2,
+              pointRadius: 8,
+              pointHoverRadius: 10
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: {
+              callbacks: {
+                title: items => `${items[0].parsed.x.toLocaleString('es-MX')} unidades`,
+                label: context => `${context.dataset.label}: ${fmtMXN(context.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              min: 0,
+              max: 120000,
+              title: { display: true, text: 'Unidades vendidas' },
+              ticks: { callback: value => (value / 1000) + 'k' }
+            },
+            y: {
+              beginAtZero: true,
+              max: 1200000,
+              title: { display: true, text: 'Pesos mexicanos (MXN)' },
+              ticks: { callback: value => '$' + (value / 1000) + 'k' }
+            }
+          }
+        },
+        plugins: [{
+          id: 'breakEvenGuides',
+          afterDatasetsDraw(chart) {
+            const x = chart.scales.x.getPixelForValue(breakEvenUnits);
+            const y = chart.scales.y.getPixelForValue(breakEvenSales);
+            const { ctx, chartArea } = chart;
+            ctx.save();
+            ctx.strokeStyle = '#F59E0B';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, chartArea.bottom);
+            ctx.stroke();
+            ctx.fillStyle = '#92400E';
+            ctx.font = '600 11px Inter, sans-serif';
+            ctx.fillText('Equilibrio', Math.min(x + 8, chartArea.right - 58), Math.max(chartArea.top + 14, y - 10));
+            ctx.restore();
+          }
+        }]
+      });
+
+      consultingGanttChart = new Chart(document.getElementById('consultingGanttChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Diagnóstico', 'Proceso productivo', 'Control de calidad', 'Costos e inventarios', 'Propuestas de mejora', 'Informe final'],
+          datasets: [{
+            label: 'Ejecución',
+            data: [[0, 0.8], [0.2, 1.4], [0.7, 1.8], [1.1, 2.4], [2, 2.7], [2.5, 3]],
+            backgroundColor: ['#003B71', '#0056A3', '#0EA5E9', '#E31837', '#F59E0B', '#10B981'],
+            borderRadius: 5,
+            barPercentage: 0.65
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: context => `Semana ${context.raw[0] + 1} a ${context.raw[1] + 1}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 3,
+              title: { display: true, text: 'Duración del proyecto' },
+              ticks: { stepSize: 1, callback: value => value === 0 ? 'Inicio' : `Semana ${value}` },
+              grid: { color: '#E2E8F0' }
+            },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
       renderRegressionTable();
-      renderVariances();
+      updateCostMethod();
       renderFlow();
       renderNorms('all');
       updateSimulator(85000);
